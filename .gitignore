@@ -1,0 +1,5 @@
+﻿Backend/myenv/
+__pycache__/
+*.pyc
+node_modules/
+.env
