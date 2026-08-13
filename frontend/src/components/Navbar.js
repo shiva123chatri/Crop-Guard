@@ -14,7 +14,7 @@ export default function Navbar() {
         <li><Link href="/analyze">Crop Analysis</Link></li>
         <li><Link href="/alerts">Outbreak Alerts</Link></li>
         <li><Link href="/community">Community</Link></li>
-        <li><Link href="/pharmacists">Pharmacist Locator</Link></li>
+        <li><Link href="/pharmacists">Pharmacy Assistant</Link></li>
         <li><Link href="/education">Education</Link></li>
       </ul>
     </nav>

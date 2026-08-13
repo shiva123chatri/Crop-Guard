@@ -1,224 +1,89 @@
+
 "use client";
-
-import React, { useEffect, useState } from "react";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
-import styles from "../../styles/Pharmacists.module.css";
-
-// Fix Leaflet marker icons in Next.js
-const pharmacyIcon = new L.Icon({
-  iconUrl:
-    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  shadowUrl:
-    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41],
-});
-
-// Component to move map when user's location changes
-function MapUpdater({ location }) {
-  const map = useMap();
-
-  useEffect(() => {
-    if (location) {
-      map.setView([location.lat, location.lng], 14);
-    }
-  }, [location, map]);
-
-  return null;
-}
-
-export default function Pharmacists() {
-  const [userLocation, setUserLocation] = useState(null);
-  const [pharmacists, setPharmacists] = useState([]);
-  const [selectedPharmacist, setSelectedPharmacist] = useState(null);
-  const [loading, setLoading] = useState(true);
+ 
+import React, { useState } from "react";
+ 
+export default function PharmacistsPage() {
+  const [location, setLocation] = useState("");
+  const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    getUserLocation();
-  }, []);
-
-  const getUserLocation = () => {
-    if (!navigator.geolocation) {
-      setError("Geolocation is not supported by your browser.");
-      setLoading(false);
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const location = {
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-        };
-
-        setUserLocation(location);
-
-        await fetchNearbyPharmacies(location);
-      },
-      (error) => {
-        console.error(error);
-        setError(
-          "Location access was denied. Please allow location access and refresh the page."
-        );
-        setLoading(false);
-      }
-    );
-  };
-
-  const fetchNearbyPharmacies = async (location) => {
+  const [loading, setLoading] = useState(false);
+ 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setAnswer("");
+    setLoading(true);
+ 
     try {
-      const response = await fetch(
-        "http://localhost:5000/nearby-pharmacies",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(location),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch pharmacy data");
+      const res = await fetch("http://127.0.0.1:8000/gemini-pharmacist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ location: location || "India" }),
+      });
+ 
+      const data = await res.json();
+ 
+      if (!res.ok) {
+        setError(data.error || "Unable to connect to Gemini.");
+      } else {
+        setAnswer(data.answer);
       }
-
-      const data = await response.json();
-
-      console.log("Pharmacy data:", data);
-
-      // Backend directly returns an array
-      setPharmacists(data);
-    } catch (error) {
-      console.error(error);
-      setError("Unable to fetch nearby pharmacies.");
+    } catch (err) {
+      setError("Unable to connect to Gemini.");
     } finally {
       setLoading(false);
     }
   };
-
+ 
   return (
-    <div className={styles.container}>
-      <h2 className={styles.heading}>Find a Pharmacist</h2>
-
-      {loading && (
-        <p>Getting your location and nearby pharmacies...</p>
-      )}
-
-      {error && (
-        <p style={{ color: "red", margin: "10px" }}>
-          {error}
-        </p>
-      )}
-
-      {userLocation && (
-        <MapContainer
-          center={[userLocation.lat, userLocation.lng]}
-          zoom={14}
-          className={styles.mapContainer}
+    <div style={{ maxWidth: "700px", margin: "40px auto", padding: "0 20px" }}>
+      <h1 style={{ color: "#2e7d32" }}>Agricultural Pharmacy Assistant</h1>
+      <p>Get AI-powered agricultural treatment guidance.</p>
+ 
+      <form onSubmit={handleSubmit} style={{ marginTop: "20px" }}>
+        <input
+          type="text"
+          placeholder="Enter your location (e.g. Hyderabad, Telangana)"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "12px",
+            fontSize: "16px",
+            marginBottom: "12px",
+            borderRadius: "6px",
+            border: "1px solid #ccc",
+          }}
+        />
+        <button
+          type="submit"
+          disabled={loading}
+          style={{
+            width: "100%",
+            padding: "12px",
+            fontSize: "16px",
+            backgroundColor: "#2e7d32",
+            color: "#fff",
+            border: "none",
+            borderRadius: "6px",
+            cursor: "pointer",
+          }}
         >
-          {/* OpenStreetMap */}
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-
-          <MapUpdater location={userLocation} />
-
-          {/* User location */}
-          <Marker
-            position={[userLocation.lat, userLocation.lng]}
-          >
-            <Popup>
-              <strong>Your Location</strong>
-            </Popup>
-          </Marker>
-
-          {/* Nearby pharmacies */}
-          {pharmacists.map((pharmacist, index) => (
-            <Marker
-              key={index}
-              position={[
-                pharmacist.latitude,
-                pharmacist.longitude,
-              ]}
-              icon={pharmacyIcon}
-              eventHandlers={{
-                click: () => {
-                  setSelectedPharmacist(pharmacist);
-                },
-              }}
-            >
-              <Popup>
-                <strong>{pharmacist.name}</strong>
-                <br />
-
-                Address:{" "}
-                {pharmacist.address || "Not available"}
-
-                <br />
-
-                Phone:{" "}
-                {pharmacist.phone || "Not available"}
-              </Popup>
-            </Marker>
-          ))}
-        </MapContainer>
+          {loading ? "Loading..." : "Get Agricultural Advice"}
+        </button>
+      </form>
+ 
+      {error && (
+        <p style={{ color: "red", marginTop: "20px" }}>{error}</p>
       )}
-
-      <div className={styles.sidebar}>
-        <h3>
-          Nearby Pharmacies
-        </h3>
-
-        {selectedPharmacist && (
-          <div className={styles.pharmacistItem}>
-            <h4>{selectedPharmacist.name}</h4>
-
-            <p>
-              Address:{" "}
-              {selectedPharmacist.address ||
-                "Not available"}
-            </p>
-
-            <p>
-              Phone:{" "}
-              {selectedPharmacist.phone ||
-                "Not available"}
-            </p>
-          </div>
-        )}
-
-        <div className={styles.pharmacistList}>
-          {pharmacists.map((pharmacist, index) => (
-            <div
-              key={index}
-              className={styles.pharmacistItem}
-              onClick={() =>
-                setSelectedPharmacist(pharmacist)
-              }
-              style={{ cursor: "pointer" }}
-            >
-              <h4>{pharmacist.name}</h4>
-
-              <p>
-                {pharmacist.address ||
-                  "Address not available"}
-              </p>
-
-              <p>
-                📞{" "}
-                {pharmacist.phone ||
-                  "Not available"}
-              </p>
-            </div>
-          ))}
+ 
+      {answer && (
+        <div style={{ marginTop: "20px", whiteSpace: "pre-wrap" }}>
+          {answer}
         </div>
-      </div>
+      )}
     </div>
   );
 }
+ 

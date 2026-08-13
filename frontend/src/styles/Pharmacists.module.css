@@ -41,3 +41,40 @@
 .pharmacistCard p {
   margin: 0;
 }
+.heading {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.pharmacistList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.pharmacistItem {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.pharmacistItem:hover {
+  background-color: #f0f0f0;
+}
+
+.pharmacistItem h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #222;
+}
+
+.pharmacistItem p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+  color: #555;
+}
