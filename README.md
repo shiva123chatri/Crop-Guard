@@ -60,7 +60,7 @@ The project focuses on building a **mobile and web-based application** that uses
 
 ### Project Structure:
 ```
-SIH2024/
+IH2026/
 ├── Backend/              # Flask API server
 │   ├── app.py
 │   ├── run.py
@@ -108,7 +108,7 @@ SIH2024/
 1. **Clone the repository:**
    ```bash
    git clone <repository-url>
-   cd SIH2024
+   cd IH2026
    ```
 
 2. **Setup Backend:**
@@ -214,15 +214,11 @@ SIH2024/
 
 ---
 
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
 ## Contact
 
 For further information or queries, please reach out to the development team.
 
 **Project Repository:** [GitHub Repository URL]  
 **Issue Tracker:** Please use the GitHub Issues section for bug reports and feature requests.
+
+
