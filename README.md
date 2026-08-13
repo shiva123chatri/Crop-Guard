@@ -1,12 +1,12 @@
-# SIH1638 - AI-Driven Crop Disease Prediction and Management System
+# International Hackathon - AI-Driven Crop Disease Prediction and Management System
 
 ## Overview
 
 **Project Name:** AI-Driven Crop Disease Prediction and Management System  
 **Track:** Agriculture, FoodTech & Rural Development  
-**Submitted for:** Smart India Hackathon (SIH) 2024  
-**Sponsored by:** Indian Council of Agricultural Research (ICAR)  
-**Ministry:** Ministry of Agriculture and Farmers Welfare
+**Submitted for:** International Hackathon 2024  
+**Focus:** Agricultural Technology & Innovation  
+**Category:** AI/ML for Sustainable Agriculture
 
 ---
 
@@ -26,17 +26,20 @@ The project focuses on building a **mobile and web-based application** that uses
 
 ### Key Features:
 - **AI Image Analysis:** Uses computer vision models to analyze crop images uploaded by farmers and detect signs of diseases.
-- **Environmental Data Integration:** Considers environmental factors like temperature, humidity, and soil moisture to provide a more accurate disease prediction.
+- **Disease Detection Models:** Pre-trained deep learning models for crop disease classification and prediction.
+- **Fertilizer Recommendation Engine:** Provides personalized fertilizer recommendations based on soil data.
 - **Real-Time Alerts:** Sends notifications to farmers about potential disease outbreaks in their fields.
 - **Actionable Insights:** Provides detailed treatment plans and preventive measures tailored to specific crop diseases.
-- **User-Friendly Interface:** Both mobile and web applications designed for ease of use by farmers with varying tech skills.
+- **Community Support:** Connect with other farmers and agronomists for shared knowledge and recommendations.
+- **User-Friendly Interface:** Web application designed for ease of use by farmers with varying tech skills.
 
 ### Technologies Used:
-- **Frontend:** React Native for mobile, ReactJS for web
-- **Backend:** Node.js, Express
-- **Machine Learning:** Python (TensorFlow/PyTorch) for training and deploying disease detection models
-- **Database:** MongoDB for storing crop data, images, and environmental data
-- **Cloud Services:** AWS for hosting the models and managing environmental data
+- **Frontend:** Next.js, React, JavaScript
+- **Backend:** Flask, Python
+- **Machine Learning:** PyTorch for disease detection model training and deployment
+- **Database:** SQLAlchemy ORM with SQLite/PostgreSQL support
+- **Containerization:** Docker & Docker Compose
+- **API:** RESTful API architecture with CORS support
 
 ---
 
@@ -51,66 +54,163 @@ The project focuses on building a **mobile and web-based application** that uses
 ## Installation
 
 ### Prerequisites:
+- **Python 3.x** installed
 - **Node.js** and **npm** installed
-- **Python 3.x** with necessary machine learning libraries
+- **Docker** and **Docker Compose** (optional, for containerized deployment)
+
+### Project Structure:
+```
+SIH2024/
+├── Backend/              # Flask API server
+│   ├── app.py
+│   ├── run.py
+│   ├── requirements.txt
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── config.py
+│   │   ├── controllers.py
+│   │   ├── models.py
+│   │   ├── routes.py
+│   │   └── utils.py
+│   ├── utils/            # ML utilities
+│   │   ├── disease.py
+│   │   ├── fertilizer.py
+│   │   └── model.py
+│   ├── models/           # Pre-trained models
+│   │   └── plant_disease_model.pth
+│   └── Data/
+│       └── fertilizer.csv
+├── frontend/             # Next.js web application
+│   ├── package.json
+│   ├── next.config.mjs
+│   ├── jsconfig.json
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── layout.js
+│   │   │   ├── page.js
+│   │   │   ├── alerts/
+│   │   │   ├── analyze/
+│   │   │   ├── community/
+│   │   │   ├── education/
+│   │   │   └── pharmacists/
+│   │   ├── components/
+│   │   └── styles/
+│   └── public/
+├── docker-compose.yml
+├── Dockerfile
+└── README.md
+```
 
 ### Steps:
+
+#### Option 1: Local Installation
+
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Soumya-Chakraborty/SIH2024.git
+   git clone <repository-url>
    cd SIH2024
    ```
 
-2. **Install frontend dependencies:**
+2. **Setup Backend:**
    ```bash
-   cd client
-   npm install
-   ```
-
-3. **Install backend dependencies:**
-   ```bash
-   cd server
-   npm install
-   ```
-
-4. **Set up the Python environment:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate   # For Windows: venv\Scripts\activate
+   cd Backend
+   python -m venv myenv
+   source myenv/bin/activate   # For Windows: myenv\Scripts\activate
    pip install -r requirements.txt
    ```
 
-5. **Run the application:**
-   - Backend:
-     ```bash
-     cd server
-     npm start
-     ```
+3. **Setup Frontend:**
+   ```bash
+   cd ../frontend
+   npm install
+   ```
 
-   - Frontend (Web):
-     ```bash
-     cd client
-     npm start
-     ```
+4. **Run the Backend:**
+   ```bash
+   cd ../Backend
+   python run.py
+   ```
+   The API will be available at `http://localhost:5000`
+
+5. **Run the Frontend (in a new terminal):**
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+   The web application will be available at `http://localhost:3000`
+
+#### Option 2: Docker Deployment
+
+1. **Build and run with Docker Compose:**
+   ```bash
+   docker-compose up --build
+   ```
+
+2. **Access the application:**
+   - Frontend: `http://localhost:3000`
+   - Backend API: `http://localhost:5000`
 
 ---
 
 ## Usage
 
-1. **Sign up/Login** to the application.
-2. **Upload Crop Images** or input environmental data.
-3. **Get real-time predictions** of possible diseases.
-4. **Receive Treatment Recommendations** based on the detected disease.
+### Features Overview:
+
+1. **Disease Analysis (`/analyze`)** - Upload crop images to get AI-powered disease detection and treatment recommendations.
+
+2. **Alerts (`/alerts`)** - Receive and manage real-time notifications about potential disease outbreaks.
+
+3. **Education (`/education`)** - Access educational resources and best practices for crop management.
+
+4. **Community (`/community`)** - Connect with other farmers and agricultural experts for knowledge sharing.
+
+5. **Pharmacists (`/pharmacists`)** - Find recommended fertilizers and agricultural products.
+
+### How to Use:
+
+1. Navigate to the web application at `http://localhost:3000`
+2. Upload crop images or select from existing samples
+3. Receive AI-powered predictions and recommendations
+4. View alerts and educational content
+5. Engage with the community for additional insights
+
+### API Endpoints:
+
+**Disease Prediction:**
+- `POST /api/disease/predict` - Submit crop image for disease detection
+
+**Fertilizer Recommendations:**
+- `GET /api/fertilizer/recommend` - Get fertilizer recommendations
+- `POST /api/fertilizer/search` - Search fertilizers
+
+**Additional endpoints available in the Flask API documentation**
+
+---
+
+## Project Structure & Components
+
+### Backend Structure
+- **app/**: Core Flask application code with routes, models, and controllers
+- **utils/**: Machine learning utilities for disease detection and fertilizer recommendations
+- **models/**: Pre-trained PyTorch models for crop disease classification
+- **Data/**: Fertilizer database and training datasets
+
+### Frontend Structure
+- **app/**: Next.js pages and routing (analyze, alerts, community, education, pharmacists)
+- **components/**: Reusable React components (Navbar, Footer, etc.)
+- **styles/**: CSS modules for page styling
+- **public/**: Static assets and images
 
 ---
 
 ## Contributing
 
 1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
-3. Commit your changes (`git commit -m "Add new feature"`).
-4. Push to the branch (`git push origin feature-branch`).
-5. Open a pull request.
+2. Create a new branch (`git checkout -b feature/your-feature-name`).
+3. Make your changes and ensure code quality.
+4. Commit your changes (`git commit -m "Add your feature description"`).
+5. Push to the branch (`git push origin feature/your-feature-name`).
+6. Open a pull request for review.
 
 ---
 
@@ -122,6 +222,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Contact
 
-For further information or queries, please reach out to us at:  
-**Project Lead:** Soumya Chakraborty  
-**Email:** [soumyachakraborty198181@gmail.com](mailto:soumyachakraborty198181@gmail.com)
+For further information or queries, please reach out to the development team.
+
+**Project Repository:** [GitHub Repository URL]  
+**Issue Tracker:** Please use the GitHub Issues section for bug reports and feature requests.
